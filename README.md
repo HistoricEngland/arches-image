@@ -1,4 +1,5 @@
-# arches-image **under development**
+# arches-image 
+**under development**
 
 This is the code repository for R&D work carried out by Historic England developers to see how a Microsoft Azure vision AI service could be used to generate alt text and tags to make image use within the Arches platform for accessible.
 
