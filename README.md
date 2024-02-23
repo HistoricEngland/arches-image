@@ -3,19 +3,23 @@
 
 This is the code repository for R&D work carried out by Historic England developers to see how a Microsoft Azure vision AI service could be used to generate alt text and tags to make image use within the Arches platform for accessible.
 
-# Arches version 
+# Requirements
+
+## Arches version 
 
 This Arches project requires Arches 7.5 to run
 
-# AI Service
+## AI Service
 
 The Image Alt Text and Tag Generation with Generative AI function uses a Microsoft Azure Computer Vision service.  The credentials to access this service are added via the function configuration UI. 
 
-# file-extended Widget
+# Main Extensions Details
+
+## file-extended Widget
 
 The file-extended widget references the new file-widget-extended (itself extendinf the file-widget viewmodel to include tags in the metadata); when applied to a file-list datatype, it will display tags for an image as a comma delineated string in addition to the other metadata that comes out of the box for file widget.
 
-# Image Alt Text and Tag Generation with Generative AI function
+## Image Alt Text and Tag Generation with Generative AI function
 
 The Image Alt Text and Tag Generation with Generative AI function has four inputs for the function's configuration:
 
