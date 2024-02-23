@@ -29,7 +29,8 @@ WEBPACK_LOADER = {
     },
 }
 
-DATATYPE_LOCATIONS.append('arches_image.datatypes')
+DATATYPE_LOCATIONS = ['arches_image.datatypes',
+                      'arches.app.datatypes']
 FUNCTION_LOCATIONS.append('arches_image.functions')
 ETL_MODULE_LOCATIONS.append('arches_image.etl_modules')
 SEARCH_COMPONENT_LOCATIONS.append('arches_image.search_components')
