@@ -84,8 +84,19 @@ class ImageAltTextTagAIGeneration(BaseFunction):
         
         for image_object in image_object_array:
             
-            image_object_alt_text = (next(iter(image_object['altText'].values()), None))['value']
-            image_object_tags = (next(iter(image_object['tags'].values()), None))['value']
+            image_object_alt_text = ""
+            image_object_tags = ""
+
+            try:
+                image_object_alt_text = (next(iter(image_object['altText'].values()), None))['value']
+            except:
+                pass
+            
+            try:
+                image_object_tags = (next(iter(image_object['tags'].values()), None))['value']
+            except:
+                pass
+               
             
                
             image = next(iter(request.FILES.values()),None)
