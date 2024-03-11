@@ -33,7 +33,8 @@ class FileListDataType(datatypes.FileListDataType):
                 for key in tags_obj.keys():
                     try:
                         if settings.WORDS_PER_SEARCH_TERM is None or (len(tags_obj[key]["value"].split(" ")) < settings.WORDS_PER_SEARCH_TERM):
-                            terms.append(SearchTerm(value=tags_obj[key]["value"], lang=key))
+                            for term in tags_obj[key]["value"].split(" "):
+                                terms.append(SearchTerm(term, lang=key))
                     except:
                         pass
                     
@@ -44,7 +45,37 @@ class FileListDataType(datatypes.FileListDataType):
             terms.append(super_term)
             
         return terms
-         
+    
+    
+    def append_to_document(self, document, nodevalue, nodeid, tile, provisional=False):
+        
+        try:
+            for f in tile.data[str(nodeid)]:
+                if f["tags"] is not None and isinstance(f["tags"], dict):
+                    tags_obj = f["tags"]
+                    for key in tags_obj.keys():
+                        try:
+                            for term in tags_obj[key]["value"].split(" "):
+                                val = {"string": term, "nodegroup_id": tile.nodegroup_id, "provisional": provisional}
+                                document["strings"].append(val)
+                        except:
+                            pass
+        except (KeyError, TypeError) as e:
+            for k, pe in tile.provisionaledits.items():
+                for f in pe["value"][nodeid]:
+                    if f["tags"] is not None and isinstance(f["tags"], dict):
+                        tags_obj = f["tags"]
+                        for key in tags_obj.keys():
+                            try:
+                                for term in tags_obj[key]["value"].split(" "):
+                                    val = {"string": term, "nodegroup_id": tile.nodegroup_id, "provisional": provisional}
+                                    document["strings"].append(val)
+                            except:
+                                pass
+                        
+        
+        ## Perform base class processing.
+        super().append_to_document(document, nodevalue, nodeid, tile, provisional=False)      
     
     pass   
 
