@@ -58,13 +58,14 @@ class ImageAltTextTagAIGeneration(BaseFunction):
         try:
             query = request.GET.get("query", "")
             page = int(request.GET.get("page", 1))
-            limit = 5000
+            limit = 10000
             offset = (page - 1) * limit
 
             concept_values = Concept().get_child_collections_hierarchically(self.config["concept_collection"], offset=offset, limit=limit, query=query)
             concept_values_list = [concept_item[0]['value'] for concept_item in concept_values]
-            concept_values_list_set = set(concept_values_list)
-            filtered_tags = [tag.capitalize() for tag in tags if tag.capitalize() in concept_values_list_set]
+            filtered_tags =[]
+            concept_values_dict = {concept_value.lower(): concept_value for concept_value in concept_values_list}
+            filtered_tags = [concept_values_dict[tag.lower()] for tag in tags if tag.lower() in concept_values_dict]
             
             return filtered_tags
         
@@ -77,8 +78,11 @@ class ImageAltTextTagAIGeneration(BaseFunction):
         try:
             split_tags = tags.split(", ")
             filtered_tags = self.check_tags_against_concepts(request, split_tags)
-            tags_as_string =  ', '.join(filtered_tags)
-            return tags_as_string
+            if filtered_tags != None:
+                tags_as_string =  ', '.join(filtered_tags)
+                return tags_as_string
+            else:
+                return ''
         
         except Exception as e:
             print(e)
