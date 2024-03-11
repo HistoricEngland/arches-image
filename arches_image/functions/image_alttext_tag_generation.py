@@ -1,4 +1,5 @@
 import uuid
+import os
 from arches.app.functions.base import BaseFunction
 from arches.app.models.system_settings import settings
 from arches.app.models.concept import Concept, ConceptValue
@@ -71,7 +72,19 @@ class ImageAltTextTagAIGeneration(BaseFunction):
             print(e)
             return
         
-        return
+    
+    def check_existing_tags(self, request, tags):
+        try:
+            split_tags = tags.split(", ")
+            filtered_tags = self.check_tags_against_concepts(request, split_tags)
+            tags_as_string =  ', '.join(filtered_tags)
+            return tags_as_string
+        
+        except Exception as e:
+            print(e)
+            return
+        
+        
     
     def save_image_ai_attributes(self, tile, request, context=None, is_function_save_method=True):
         
@@ -100,15 +113,31 @@ class ImageAltTextTagAIGeneration(BaseFunction):
             
                
             image = next(iter(request.FILES.values()),None)
-            if image.name == image_object['name']:
-                image_in_memory = image.file
+            if image != None:
+                if image.name == image_object['name']:
+                    image_in_memory = image.file
+                    
+                    image_object_ai_attributes = self.return_image_ai_attributes(request, image_in_memory, self.config['ai_service_endpoint'], self.config['ai_service_key'])
+                    if image_object_alt_text == "":
+                        (next(iter(image_object['altText'].values()), None))['value'] = image_object_ai_attributes['alt_text']
+                    if image_object_tags == "":
+                        (next(iter(image_object['tags'].values()), None))['value'] = image_object_ai_attributes['tags']
+            else:
+                if image_object['status'] == 'uploaded':
+                    altTextValue = (next(iter(image_object['altText'].values()), None))['value']
+                    tagValue = (next(iter(image_object['tags'].values()), None))['value']
+                    if (altTextValue == '') or (tagValue == ''):
+                        image_in_memory = open(os.path.join(settings.MEDIA_ROOT, image_object['path']), 'rb')
+                        image_object_ai_attributes = self.return_image_ai_attributes(request, image_in_memory, self.config['ai_service_endpoint'], self.config['ai_service_key'])
+                        if altTextValue == "":
+                            (next(iter(image_object['altText'].values()), None))['value'] = image_object_ai_attributes['alt_text']
+                            if tagValue != "":
+                                (next(iter(image_object['tags'].values()), None))['value'] = self.check_existing_tags(request, tagValue)
+                        if tagValue == "":
+                            (next(iter(image_object['tags'].values()), None))['value'] = image_object_ai_attributes['tags']
+                    else:
+                        (next(iter(image_object['tags'].values()), None))['value'] = self.check_existing_tags(request, tagValue)
                 
-                image_object_ai_attributes = self.return_image_ai_attributes(request, image_in_memory, self.config['ai_service_endpoint'], self.config['ai_service_key'])
-                if image_object_alt_text == "":
-                    (next(iter(image_object['altText'].values()), None))['value'] = image_object_ai_attributes['alt_text']
-                if image_object_tags == "":
-                    (next(iter(image_object['tags'].values()), None))['value'] = image_object_ai_attributes['tags']
-            
         tile.save()
         
 
