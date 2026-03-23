@@ -1,0 +1,48 @@
+{% load template_tags %}
+{% load i18n %}
+
+<div style="height:0px">
+  <div class="row widget-container">
+    <div class="form-group">
+      <div class="col-xs-12">
+        <label class="col-xs-12 control-label widget-input-label" for="imagenode" aria-label="Image Node"> {% trans "Image Node" %}</label>
+        <select data-placeholder="{% trans "Choose a card." %}"
+          data-bind="chosen: {width: '100%', disable_search_threshold: 15}, value: image_node, options: image_nodes, optionsText: 'name', optionsValue: 'nodeid', valueAllowUnset: true"
+          id="imagenode"></select>
+      </div>
+    </div>
+
+    <div class="form-group">
+        <div class="relative">
+            <label class="col-xs-12 control-label widget-input-label" aria-label="AI Service URL"> {% trans "AI Service URL" %}</label>
+        </div>
+
+        <div class="col-xs-12">
+            <input type="text" data-bind="textInput: ai_service_endpoint" class="form-control input-lg"
+                style="margin-bottom: 5px" aria-label="Enter AI Service URL">
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        <div class="relative">
+            <label class="col-xs-12 control-label widget-input-label" aria-label="AI Service Secret Key"> {% trans "AI Service Secret Key" %}</label>
+        </div>
+
+        <div class="col-xs-12">
+            <input type="text" data-bind="textInput: ai_service_key" class="form-control input-lg"
+                style="margin-bottom: 5px" aria-label="Enter AI Service Secret Key">
+        </div>
+    </div>
+
+    <div class="form-group">
+      <div class="col-xs-12">
+        <label class="col-xs-12 control-label widget-input-label" for="conceptcollection" aria-label="Concept Collection"> {% trans "Concept Collection" %}</label>
+        <select data-placeholder="{% trans "Choose a concept collection." %}"
+          data-bind="chosen: {width: '100%', disable_search_threshold: 15}, value: topConcept, options: conceptCollections, optionsText: 'label', optionsValue: 'id', valueAllowUnset: true"
+          id="conceptcollection"></select>
+      </div>
+    </div>
+
+  </div>
+</div>
