@@ -30,10 +30,10 @@ class Migration(migrations.Migration):
             widget = None
 
         DDataType.objects.get_or_create(
-            datatype="extended-file-list-datatype",
+            datatype="extended-file-list",
             defaults={
                 "iconclass": "fa fa-file-image-o",
-                "modulename": "extended_file_list_datatype.py",
+                "modulename": "extended_file_list.py",
                 "classname": "ExtendedFileListDataType",
                 "defaultwidget": widget,
                 "defaultconfig": {
@@ -53,7 +53,7 @@ class Migration(migrations.Migration):
     def remove_extended_file_datatype(apps, schema_editor):
         '''Removes the ExtendedFileListDataType datatype.'''
         DDataType = apps.get_model("models", "DDataType")
-        DDataType.objects.filter(datatype="extended-file-list-datatype").delete()
+        DDataType.objects.filter(datatype="extended-file-list").delete()
 
     def migrate(apps, schema_editor, with_create_permissions=True):
         Migration.add_extended_file_datatype(apps, schema_editor)
