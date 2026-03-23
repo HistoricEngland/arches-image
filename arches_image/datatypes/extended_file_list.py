@@ -6,9 +6,9 @@ from arches.app.search.search_term import SearchTerm
 file_widget = models.Widget.objects.get(name="file-extended")
 
 details = {
-    "datatype": "extended-file-list-datatype",
+    "datatype": "extended-file-list",
     "iconclass": "fa fa-file-image-o",
-    "modulename": "extended_file_list_datatype.py",
+    "modulename": "extended_file_list.py",
     "classname": "ExtendedFileListDataType",
     "defaultwidget": file_widget,
     "defaultconfig": {
