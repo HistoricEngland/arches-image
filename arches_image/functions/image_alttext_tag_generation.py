@@ -13,6 +13,8 @@ from azure.cognitiveservices.vision.computervision import ComputerVisionClient
 from azure.cognitiveservices.vision.computervision.models import VisualFeatureTypes
 from msrest.authentication import CognitiveServicesCredentials
 
+ALLOWED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tiff", ".tif"}
+
 details = {
     'name': 'Image Alt Text and Tag Generation with Generative AI',
     'type': 'node',
@@ -100,7 +102,10 @@ class ImageAltTextTagAIGeneration(BaseFunction):
         image_object_array = tile.data[image_node]
         
         for image_object in image_object_array:
-            
+            _, ext = os.path.splitext(image_object.get("name", ""))
+            if ext.lower() not in ALLOWED_IMAGE_EXTENSIONS:
+                continue
+
             image_object_alt_text = ""
             image_object_tags = ""
 
