@@ -9,7 +9,10 @@ from django.db import connection, transaction
 from arches.app.models import models
 import json
 from datetime import datetime
-from arches_image.functions.image_ai_backends import IMAGE_AI_BACKENDS
+from arches_image.functions.image_ai_backends import (
+    DEFAULT_AI_SERVICE_PROVIDER,
+    IMAGE_AI_BACKENDS,
+)
 
 ALLOWED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tiff", ".tif"}
 
@@ -17,7 +20,7 @@ details = {
     'name': 'Image Alt Text and Tag Generation with Generative AI',
     'type': 'node',
     'description': 'Uses AI to generate alt text and tags for images',
-    'defaultconfig': {"image_node": "", "triggering_nodegroups": [], "ai_service_provider": "azure", "ai_service_endpoint": "", "ai_service_key": "", "concept_collection": ""},
+    'defaultconfig': {"image_node": "", "triggering_nodegroups": [], "ai_service_provider": DEFAULT_AI_SERVICE_PROVIDER, "ai_service_endpoint": "", "ai_service_key": "", "concept_collection": ""},
     'classname': 'ImageAltTextTagAIGeneration',
     'component': 'views/components/functions/image-alttext-tag-generation',
     "functionid": "2acb6577-64e4-4aea-8a6e-225ec68516f0",
@@ -27,7 +30,7 @@ details = {
 class ImageAltTextTagAIGeneration(BaseFunction):
     
     def return_image_ai_attributes(self, request, image_stream, ai_endpoint, ai_key):
-        provider = self.config.get("ai_service_provider", "azure")
+        provider = self.config.get("ai_service_provider") or DEFAULT_AI_SERVICE_PROVIDER
         backend_class = IMAGE_AI_BACKENDS.get(provider)
         if backend_class is None:
             raise ValueError(f"Unknown ai_service_provider '{provider}'. Available: {list(IMAGE_AI_BACKENDS)}")

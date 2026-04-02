@@ -57,3 +57,5 @@ class AzureComputerVisionBackend(BaseImageAIBackend):
 IMAGE_AI_BACKENDS = {
     "azure": AzureComputerVisionBackend,
 }
+
+DEFAULT_AI_SERVICE_PROVIDER = next(iter(IMAGE_AI_BACKENDS), "")
