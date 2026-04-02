@@ -8,6 +8,6 @@
         "maxFileSize": null
       },
     "helptext": null,
-    "datatype": "file-list",
+    "datatype": "extended-file-list",
     "widgetid":"f80cc592-a20e-468d-badf-c5e6bf0b7bd5"
 }

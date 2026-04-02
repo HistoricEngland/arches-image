@@ -26,7 +26,7 @@ function($, arches, ko, koMapping, _,  ListView, FunctionViewModel, ImageAltText
 
             this.image_node.subscribe(function(new_image_node) {
                 _.each(self.image_nodes(),function(node){
-                    if (node.datatype === 'file-list') {
+                    if (node.datatype === 'extended-file-list') {
                         if (new_image_node === node.nodeid){
                             self.triggering_nodegroups.push(node.nodegroup_id);
                         }
@@ -37,7 +37,7 @@ function($, arches, ko, koMapping, _,  ListView, FunctionViewModel, ImageAltText
 
             
             this.graph.nodes.forEach(function(node){
-                if (node.datatype === 'file-list'){
+                if (node.datatype === 'extended-file-list'){
                     self.image_nodes.push(node);
                 }
             });
