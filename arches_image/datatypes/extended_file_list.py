@@ -3,7 +3,18 @@ from arches.app.models import models
 from arches.app.models.system_settings import settings
 from arches.app.search.search_term import SearchTerm
 
-file_widget = models.Widget.objects.get(name="file-extended")
+def get_default_widget():
+    # Avoid import-time failures when widgets are not loaded or DB is not ready.
+    try:
+        widget = models.Widget.objects.filter(name="file-extended").first()
+        if widget is None:
+            widget = models.Widget.objects.filter(name="file-list").first()
+        return widget
+    except Exception:
+        return None
+
+
+file_widget = get_default_widget()
 
 details = {
     "datatype": "extended-file-list",
