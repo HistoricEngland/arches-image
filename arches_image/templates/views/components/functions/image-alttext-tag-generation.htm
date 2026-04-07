@@ -6,7 +6,7 @@
     <div class="form-group">
       <div class="col-xs-12">
         <label class="col-xs-12 control-label widget-input-label" for="imagenode" aria-label="Image Node"> {% trans "Image Node" %}</label>
-        <select data-placeholder="{% trans "Choose a card." %}"
+        <select data-placeholder="{% trans 'Choose a card.' %}"
           data-bind="chosen: {width: '100%', disable_search_threshold: 15}, value: image_node, options: image_nodes, optionsText: 'name', optionsValue: 'nodeid', valueAllowUnset: true"
           id="imagenode"></select>
       </div>
@@ -37,9 +37,10 @@
 
     <div class="form-group">
       <div class="col-xs-12">
-        <label class="col-xs-12 control-label widget-input-label" for="conceptcollection" aria-label="Concept Collection"> {% trans "Concept Collection" %}</label>
-        <select data-placeholder="{% trans "Choose a concept collection." %}"
-          data-bind="chosen: {width: '100%', disable_search_threshold: 15}, value: topConcept, options: conceptCollections, optionsText: 'label', optionsValue: 'id', valueAllowUnset: true"
+        <label class="col-xs-12 control-label widget-input-label" for="conceptcollection" aria-label="Concept Collections"> {% trans "Concept Collections" %}</label>
+        <select data-placeholder="{% trans 'Choose one or more concept collections.' %}"
+          data-bind="chosen: {width: '100%', disable_search_threshold: 15}, selectedOptions: topConcept, options: conceptCollections, optionsText: 'label', optionsValue: 'id'"
+          multiple
           id="conceptcollection"></select>
       </div>
     </div>

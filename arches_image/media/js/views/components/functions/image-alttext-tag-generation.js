@@ -21,7 +21,12 @@ function($, arches, ko, koMapping, _,  ListView, FunctionViewModel, ImageAltText
             this.triggering_nodegroups = params.config.triggering_nodegroups;
 
             this.topConcept = params.config.concept_collection;
-            this.initialTopConcept = this.topConcept();
+            var configuredConceptCollections = this.topConcept();
+            if (!Array.isArray(configuredConceptCollections)) {
+                configuredConceptCollections = configuredConceptCollections ? [configuredConceptCollections] : [];
+            }
+            this.topConcept(configuredConceptCollections);
+            this.initialTopConcept = configuredConceptCollections;
             this.conceptCollections = ko.observableArray([]);
 
             this.image_node.subscribe(function(new_image_node) {
@@ -49,22 +54,12 @@ function($, arches, ko, koMapping, _,  ListView, FunctionViewModel, ImageAltText
                 }).done(function(data){
                     arches.conceptCollections = data;
                     self.conceptCollections(data);
-                    self.conceptCollections.unshift({
-                        'label': null,
-                        'id': null
-                    });
                     self.topConcept(self.initialTopConcept);
                 }).fail(function(error){
                     console.log(error);
                 });
             } else {
                 this.conceptCollections(arches.conceptCollections);
-                if (this.conceptCollections()[0].label != null) {
-                    this.conceptCollections.unshift({
-                        'label': null,
-                        'id': null
-                    });
-                }
             }
 
             window.setTimeout(function(){$("select[data-bind^=chosen]").trigger("chosen:updated");}, 300);

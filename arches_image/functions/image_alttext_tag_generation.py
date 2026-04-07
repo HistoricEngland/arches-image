@@ -9,9 +9,10 @@ from django.db import connection, transaction
 from arches.app.models import models
 import json
 from datetime import datetime
-from arches_image.functions.image_ai_backends import (
+from arches_image.ai_backends import (
     DEFAULT_AI_SERVICE_PROVIDER,
     IMAGE_AI_BACKENDS,
+    infer_ai_service_provider_from_endpoint,
 )
 
 ALLOWED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tiff", ".tif"}
@@ -20,7 +21,7 @@ details = {
     'name': 'Image Alt Text and Tag Generation with Generative AI',
     'type': 'node',
     'description': 'Uses AI to generate alt text and tags for images',
-    'defaultconfig': {"image_node": "", "triggering_nodegroups": [], "ai_service_provider": DEFAULT_AI_SERVICE_PROVIDER, "ai_service_endpoint": "", "ai_service_key": "", "concept_collection": ""},
+    'defaultconfig': {"image_node": "", "triggering_nodegroups": [], "ai_service_provider": "", "ai_service_endpoint": "", "ai_service_key": "", "concept_collection": []},
     'classname': 'ImageAltTextTagAIGeneration',
     'component': 'views/components/functions/image-alttext-tag-generation',
     "functionid": "2acb6577-64e4-4aea-8a6e-225ec68516f0",
@@ -28,9 +29,24 @@ details = {
 
 
 class ImageAltTextTagAIGeneration(BaseFunction):
+
+    def _get_configured_concept_collection_ids(self):
+        configured_collections = self.config.get("concept_collection", [])
+        if isinstance(configured_collections, str):
+            if not configured_collections.strip():
+                return []
+            return [configured_collections]
+        if isinstance(configured_collections, (list, tuple, set)):
+            return [collection_id for collection_id in configured_collections if collection_id]
+        return []
     
     def return_image_ai_attributes(self, request, image_stream, ai_endpoint, ai_key):
-        provider = self.config.get("ai_service_provider") or DEFAULT_AI_SERVICE_PROVIDER
+        configured_provider = (self.config.get("ai_service_provider") or "").strip()
+        provider = (
+            configured_provider
+            or infer_ai_service_provider_from_endpoint(ai_endpoint)
+            or DEFAULT_AI_SERVICE_PROVIDER
+        )
         backend_class = IMAGE_AI_BACKENDS.get(provider)
         if backend_class is None:
             raise ValueError(f"Unknown ai_service_provider '{provider}'. Available: {list(IMAGE_AI_BACKENDS)}")
@@ -59,8 +75,22 @@ class ImageAltTextTagAIGeneration(BaseFunction):
             limit = 10000
             offset = (page - 1) * limit
 
-            concept_values = Concept().get_child_collections_hierarchically(self.config["concept_collection"], offset=offset, limit=limit, query=query)
-            concept_values_list = [concept_item[0]['value'] for concept_item in concept_values]
+            concept_values_list = []
+            configured_collection_ids = self._get_configured_concept_collection_ids()
+
+            for collection_id in configured_collection_ids:
+                concept_values = Concept().get_child_collections_hierarchically(
+                    collection_id,
+                    offset=offset,
+                    limit=limit,
+                    query=query,
+                )
+                concept_values_list.extend([
+                    concept_item[0]['value']
+                    for concept_item in concept_values
+                    if concept_item and concept_item[0].get('value')
+                ])
+
             filtered_tags =[]
             concept_values_dict = {concept_value.lower(): concept_value for concept_value in concept_values_list}
             filtered_tags = [concept_values_dict[tag.lower()] for tag in tags if tag.lower() in concept_values_dict]
@@ -69,7 +99,7 @@ class ImageAltTextTagAIGeneration(BaseFunction):
         
         except Exception as e:
             print(e)
-            return
+            return []
         
     
     def check_existing_tags(self, request, tags):
