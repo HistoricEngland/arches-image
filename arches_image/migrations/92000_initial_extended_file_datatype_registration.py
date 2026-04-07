@@ -1,8 +1,5 @@
+import uuid
 from django.db import migrations
-from django.utils.translation import gettext as _
-from django.contrib.contenttypes.models import ContentType
-from django.contrib.auth.models import Permission
-from django.db import connection
 
 
 class Migration(migrations.Migration):
@@ -24,12 +21,23 @@ class Migration(migrations.Migration):
         DDataType = apps.get_model("models", "DDataType")
         Widget = apps.get_model("models", "Widget")
 
-        try:
-            widget = Widget.objects.get(name="file-extended")
-        except Widget.DoesNotExist:
-            widget = None
+        widget, _ = Widget.objects.update_or_create(
+            component="views/components/widgets/file-extended",
+            defaults={
+                "widgetid": "f80cc592-a20e-468d-badf-c5e6bf0b7bd5",
+                "name": "file-extended",
+                "defaultconfig": {
+                    "maxFiles": 1,
+                    "imagesOnly": False,
+                    "activateMax": False,
+                    "maxFileSize": None,
+                },
+                "helptext": None,
+                "datatype": "extended-file-list",
+            },
+        )
 
-        DDataType.objects.get_or_create(
+        DDataType.objects.update_or_create(
             datatype="extended-file-list",
             defaults={
                 "iconclass": "fa fa-file-image-o",
@@ -50,16 +58,54 @@ class Migration(migrations.Migration):
         )
         
 
+    def add_image_ai_function(apps, schema_editor):
+        '''Registers the ImageAltTextTagAIGeneration function.'''
+        Function = apps.get_model("models", "Function")
+        Function.objects.update_or_create(
+            functionid="2acb6577-64e4-4aea-8a6e-225ec68516f0",
+            defaults={
+                "name": "Image Alt Text and Tag Generation with Generative AI",
+                "functiontype": "node",
+                "description": "Uses AI to generate alt text and tags for images",
+                "defaultconfig": {
+                    "image_node": "",
+                    "triggering_nodegroups": [],
+                    "ai_service_provider": "",
+                    "ai_service_endpoint": "",
+                    "ai_service_key": "",
+                    "concept_collection": "",
+                },
+                "modulename": "image_alttext_tag_generation.py",
+                "classname": "ImageAltTextTagAIGeneration",
+                "component": "views/components/functions/image-alttext-tag-generation",
+            },
+        )
+
+    def remove_image_ai_function(apps, schema_editor):
+        '''Removes the ImageAltTextTagAIGeneration function.'''
+        Function = apps.get_model("models", "Function")
+        for fn in Function.objects.filter(
+            pk__in=["2acb6577-64e4-4aea-8a6e-225ec68516f0"]
+        ):
+            fn.delete()
+
     def remove_extended_file_datatype(apps, schema_editor):
         '''Removes the ExtendedFileListDataType datatype.'''
         DDataType = apps.get_model("models", "DDataType")
+        Widget = apps.get_model("models", "Widget")
         DDataType.objects.filter(datatype="extended-file-list").delete()
+
+        for w in Widget.objects.filter(
+            pk__in=["f80cc592-a20e-468d-badf-c5e6bf0b7bd5"]
+        ):
+            w.delete()
 
     def migrate(apps, schema_editor, with_create_permissions=True):
         Migration.add_extended_file_datatype(apps, schema_editor)
-
+        Migration.add_image_ai_function(apps, schema_editor)
 
     def reverse_migrate(apps, schema_editor, with_create_permissions=True):
+        Migration.remove_image_ai_function(apps, schema_editor)
         Migration.remove_extended_file_datatype(apps, schema_editor)
 
 
