@@ -46,7 +46,7 @@ class BaseImageAITestCase(TestCase):
             labels = [
                 item[0]["value"]
                 for item in values
-                if item and item[0].get("value")
+                if item and item[0] and item[0].get("value")
             ]
             if labels:
                 collection_samples.append(
