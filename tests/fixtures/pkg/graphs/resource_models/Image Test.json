@@ -22,7 +22,7 @@
                     "instructions": {
                         "en": null
                     },
-                    "is_editable": true,
+                    "is_editable": false,
                     "name": {
                         "en": "Image"
                     },
@@ -72,18 +72,18 @@
             "functions_x_graphs": [
                 {
                     "config": {
-                        "ai_service_endpoint": "https://azdevaifoundry.cognitiveservices.azure.com/",
+                        "ai_api_version": "",
+                        "ai_deployment": "",
+                        "ai_service_endpoint": "",
                         "ai_service_key": "",
                         "ai_service_provider": "",
-                        "concept_collection": "b82ee4cf-2f90-4dab-bed7-bda3feaf6d64",
-                        "image_node": "b1715a7c-3277-11f1-b2bc-de847f6705ea",
-                        "triggering_nodegroups": [
-                            "b1715a7c-3277-11f1-b2bc-de847f6705ea"
-                        ]
+                        "concept_collection": [],
+                        "image_node": "",
+                        "triggering_nodegroups": []
                     },
                     "function_id": "2acb6577-64e4-4aea-8a6e-225ec68516f0",
                     "graph_id": "8f83922c-d240-42c2-9825-1a1188d3cfa1",
-                    "id": "45999b09-c059-442a-9499-aeee3a41f795"
+                    "id": "6b63d3b5-398e-4aee-8116-b58bc07b1d56"
                 }
             ],
             "graphid": "8f83922c-d240-42c2-9825-1a1188d3cfa1",
