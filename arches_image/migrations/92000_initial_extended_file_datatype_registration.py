@@ -17,7 +17,7 @@ class Migration(migrations.Migration):
     ]
 
     def add_extended_file_datatype(apps, schema_editor):
-        '''Registers the ExtendedFileListDataType datatype.'''
+        """Registers the ExtendedFileListDataType datatype."""
         DDataType = apps.get_model("models", "DDataType")
         Widget = apps.get_model("models", "Widget")
 
@@ -56,10 +56,9 @@ class Migration(migrations.Migration):
                 "issearchable": True,
             },
         )
-        
 
     def add_image_ai_function(apps, schema_editor):
-        '''Registers the ImageAltTextTagAIGeneration function.'''
+        """Registers the ImageAltTextTagAIGeneration function."""
         Function = apps.get_model("models", "Function")
         Function.objects.update_or_create(
             functionid="2acb6577-64e4-4aea-8a6e-225ec68516f0",
@@ -82,7 +81,7 @@ class Migration(migrations.Migration):
         )
 
     def remove_image_ai_function(apps, schema_editor):
-        '''Removes the ImageAltTextTagAIGeneration function.'''
+        """Removes the ImageAltTextTagAIGeneration function."""
         Function = apps.get_model("models", "Function")
         for fn in Function.objects.filter(
             pk__in=["2acb6577-64e4-4aea-8a6e-225ec68516f0"]
@@ -90,14 +89,12 @@ class Migration(migrations.Migration):
             fn.delete()
 
     def remove_extended_file_datatype(apps, schema_editor):
-        '''Removes the ExtendedFileListDataType datatype.'''
+        """Removes the ExtendedFileListDataType datatype."""
         DDataType = apps.get_model("models", "DDataType")
         Widget = apps.get_model("models", "Widget")
         DDataType.objects.filter(datatype="extended-file-list").delete()
 
-        for w in Widget.objects.filter(
-            pk__in=["f80cc592-a20e-468d-badf-c5e6bf0b7bd5"]
-        ):
+        for w in Widget.objects.filter(pk__in=["f80cc592-a20e-468d-badf-c5e6bf0b7bd5"]):
             w.delete()
 
     def migrate(apps, schema_editor, with_create_permissions=True):
@@ -107,6 +104,5 @@ class Migration(migrations.Migration):
     def reverse_migrate(apps, schema_editor, with_create_permissions=True):
         Migration.remove_image_ai_function(apps, schema_editor)
         Migration.remove_extended_file_datatype(apps, schema_editor)
-
 
     operations = [migrations.RunPython(migrate, reverse_code=reverse_migrate)]

@@ -11,7 +11,14 @@ class AzureFoundryBackend(BaseImageAIBackend):
     API_VERSION = "2024-12-01-preview"
     DEPLOYMENT = "gpt-4.1"
 
-    def __init__(self, endpoint: str, key: str, api_version: str = "", deployment: str = "", **kwargs):
+    def __init__(
+        self,
+        endpoint: str,
+        key: str,
+        api_version: str = "",
+        deployment: str = "",
+        **kwargs,
+    ):
         super().__init__(endpoint=endpoint, key=key, **kwargs)
         self.api_version = api_version or self.API_VERSION
         self.deployment = deployment or self.DEPLOYMENT
@@ -77,6 +84,8 @@ class AzureFoundryBackend(BaseImageAIBackend):
 
         tags = payload.get("tags", [])
         if isinstance(tags, list):
-            result["tags"] = [tag for tag in tags if isinstance(tag, str) and tag.strip()]
+            result["tags"] = [
+                tag for tag in tags if isinstance(tag, str) and tag.strip()
+            ]
 
         return result

@@ -26,21 +26,30 @@ class TestImageAI(BaseImageAITestCase):
         cls.request_factory = RequestFactory()
 
     def test_01_extended_file_datatype_exists(self):
-        datatype = models.DDataType.objects.filter(datatype="extended-file-list").first()
+        datatype = models.DDataType.objects.filter(
+            datatype="extended-file-list"
+        ).first()
         self.assertIsNotNone(datatype)
         self.assertEqual(datatype.classname, "ExtendedFileListDataType")
 
     def test_02_extended_file_widget_exists(self):
-        widget = models.Widget.objects.filter(widgetid=self.EXTENDED_FILE_WIDGET_ID).first()
+        widget = models.Widget.objects.filter(
+            widgetid=self.EXTENDED_FILE_WIDGET_ID
+        ).first()
         self.assertIsNotNone(widget)
         self.assertEqual(widget.name, "file-extended")
         self.assertEqual(widget.component, "views/components/widgets/file-extended")
 
     def test_03_image_ai_function_exists(self):
-        function = models.Function.objects.filter(functionid=self.IMAGE_AI_FUNCTION_ID).first()
+        function = models.Function.objects.filter(
+            functionid=self.IMAGE_AI_FUNCTION_ID
+        ).first()
         self.assertIsNotNone(function)
         self.assertEqual(function.classname, "ImageAltTextTagAIGeneration")
-        self.assertEqual(function.component, "views/components/functions/image-alttext-tag-generation")
+        self.assertEqual(
+            function.component,
+            "views/components/functions/image-alttext-tag-generation",
+        )
 
     def test_04_infers_provider_from_azure_endpoint(self):
         provider = infer_ai_service_provider_from_endpoint(
@@ -168,7 +177,9 @@ class TestImageAI(BaseImageAITestCase):
         self.assertIn(first_collection["sample_label"], filtered_tags)
         self.assertIn(second_collection["sample_label"], filtered_tags)
 
-    def test_09_check_tags_against_concepts_supports_legacy_single_collection_value(self):
+    def test_09_check_tags_against_concepts_supports_legacy_single_collection_value(
+        self,
+    ):
         first_collection = self.collection_samples[0]
 
         self.ai_function.config = {
@@ -211,9 +222,10 @@ class TestImageAI(BaseImageAITestCase):
             },
         )
 
-        with patch.object(self.ai_function, "return_image_ai_attributes") as mock_return_ai:
+        with patch.object(
+            self.ai_function, "return_image_ai_attributes"
+        ) as mock_return_ai:
             self.ai_function.save_image_ai_attributes(tile=tile, request=request)
 
         mock_return_ai.assert_not_called()
         tile.save.assert_called_once()
-

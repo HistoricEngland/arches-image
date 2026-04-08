@@ -3,6 +3,7 @@ from arches.app.models import models
 from arches.app.models.system_settings import settings
 from arches.app.search.search_term import SearchTerm
 
+
 def get_default_widget():
     # Avoid import-time failures when widgets are not loaded or DB is not ready.
     try:
