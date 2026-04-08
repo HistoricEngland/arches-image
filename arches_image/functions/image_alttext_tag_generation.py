@@ -21,7 +21,7 @@ details = {
     'name': 'Image Alt Text and Tag Generation with Generative AI',
     'type': 'node',
     'description': 'Uses AI to generate alt text and tags for images',
-    'defaultconfig': {"image_node": "", "triggering_nodegroups": [], "ai_service_provider": "", "ai_service_endpoint": "", "ai_service_key": "", "concept_collection": []},
+    'defaultconfig': {"image_node": "", "triggering_nodegroups": [], "ai_service_provider": "", "ai_service_endpoint": "", "ai_service_key": "", "ai_api_version": "", "ai_deployment": "", "concept_collection": []},
     'classname': 'ImageAltTextTagAIGeneration',
     'component': 'views/components/functions/image-alttext-tag-generation',
     "functionid": "2acb6577-64e4-4aea-8a6e-225ec68516f0",
@@ -51,7 +51,14 @@ class ImageAltTextTagAIGeneration(BaseFunction):
         if backend_class is None:
             raise ValueError(f"Unknown ai_service_provider '{provider}'. Available: {list(IMAGE_AI_BACKENDS)}")
 
-        backend = backend_class(endpoint=ai_endpoint, key=ai_key)
+        additional_service_details = {}
+        api_version = (self.config.get("ai_api_version") or "").strip()
+        deployment = (self.config.get("ai_deployment") or "").strip()
+        if api_version:
+            additional_service_details["api_version"] = api_version
+        if deployment:
+            additional_service_details["deployment"] = deployment
+        backend = backend_class(endpoint=ai_endpoint, key=ai_key, **additional_service_details)
         raw = backend.analyze(image_stream)
 
         returned_ai_generated_attributes = {}

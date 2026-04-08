@@ -13,6 +13,16 @@
     </div>
 
     <div class="form-group">
+      <div class="col-xs-12">
+        <label class="col-xs-12 control-label widget-input-label" for="conceptcollection" aria-label="Concept Collections"> {% trans "Concept Collections" %}</label>
+        <select data-placeholder="{% trans 'Choose one or more concept collections.' %}"
+          data-bind="chosen: {width: '100%', disable_search_threshold: 15}, selectedOptions: topConcept, options: conceptCollections, optionsText: 'label', optionsValue: 'id'"
+          multiple
+          id="conceptcollection"></select>
+      </div>
+    </div>
+
+    <div class="form-group">
         <div class="relative">
             <label class="col-xs-12 control-label widget-input-label" aria-label="AI Service URL"> {% trans "AI Service URL" %}</label>
         </div>
@@ -22,7 +32,6 @@
                 style="margin-bottom: 5px" aria-label="Enter AI Service URL">
         </div>
     </div>
-
 
     <div class="form-group">
         <div class="relative">
@@ -35,15 +44,27 @@
         </div>
     </div>
 
+    <!-- ko if: isAzureFoundry -->
     <div class="form-group">
-      <div class="col-xs-12">
-        <label class="col-xs-12 control-label widget-input-label" for="conceptcollection" aria-label="Concept Collections"> {% trans "Concept Collections" %}</label>
-        <select data-placeholder="{% trans 'Choose one or more concept collections.' %}"
-          data-bind="chosen: {width: '100%', disable_search_threshold: 15}, selectedOptions: topConcept, options: conceptCollections, optionsText: 'label', optionsValue: 'id'"
-          multiple
-          id="conceptcollection"></select>
-      </div>
+        <div class="relative">
+            <label class="col-xs-12 control-label widget-input-label" aria-label="Azure Deployment"> {% trans "Azure Deployment" %}</label>
+        </div>
+        <div class="col-xs-12">
+            <input type="text" data-bind="textInput: ai_deployment" class="form-control input-lg"
+                style="margin-bottom: 5px" aria-label="Enter Azure Deployment name" placeholder="e.g. gpt-4.1">
+        </div>
     </div>
+
+    <div class="form-group">
+        <div class="relative">
+            <label class="col-xs-12 control-label widget-input-label" aria-label="Azure API Version"> {% trans "Azure API Version" %}</label>
+        </div>
+        <div class="col-xs-12">
+            <input type="text" data-bind="textInput: ai_api_version" class="form-control input-lg"
+                style="margin-bottom: 5px" aria-label="Enter Azure API version" placeholder="e.g. 2024-12-01-preview">
+        </div>
+    </div>
+    <!-- /ko -->
 
   </div>
 </div>

@@ -11,6 +11,11 @@ class AzureFoundryBackend(BaseImageAIBackend):
     API_VERSION = "2024-12-01-preview"
     DEPLOYMENT = "gpt-4.1"
 
+    def __init__(self, endpoint: str, key: str, api_version: str = "", deployment: str = "", **kwargs):
+        super().__init__(endpoint=endpoint, key=key, **kwargs)
+        self.api_version = api_version or self.API_VERSION
+        self.deployment = deployment or self.DEPLOYMENT
+
     def analyze(self, image_stream) -> dict:
         try:
             AzureOpenAI = importlib.import_module("openai").AzureOpenAI
@@ -27,11 +32,11 @@ class AzureFoundryBackend(BaseImageAIBackend):
         client = AzureOpenAI(
             api_key=self.key,
             azure_endpoint=self.endpoint,
-            api_version=self.API_VERSION,
+            api_version=self.api_version,
         )
 
         response = client.chat.completions.create(
-            model=self.DEPLOYMENT,
+            model=self.deployment,
             response_format={"type": "json_object"},
             messages=[
                 {

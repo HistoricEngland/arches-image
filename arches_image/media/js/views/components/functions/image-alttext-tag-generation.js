@@ -18,7 +18,16 @@ function($, arches, ko, koMapping, _,  ListView, FunctionViewModel, ImageAltText
             this.image_node = params.config.image_node;
             this.ai_service_endpoint = params.config.ai_service_endpoint;
             this.ai_service_key = params.config.ai_service_key;
+            this.ai_api_version = params.config.ai_api_version;
+            this.ai_deployment = params.config.ai_deployment;
             this.triggering_nodegroups = params.config.triggering_nodegroups;
+
+            this.isAzureFoundry = ko.computed(function() {
+                var endpoint = (ko.unwrap(self.ai_service_endpoint) || '').toLowerCase();
+                return endpoint.indexOf('.services.ai.azure.com') !== -1 ||
+                       endpoint.indexOf('.openai.azure.com') !== -1 ||
+                       (endpoint.indexOf('azure.com') !== -1 && endpoint.indexOf('/openai') !== -1);
+            });
 
             this.topConcept = params.config.concept_collection;
             var configuredConceptCollections = this.topConcept();

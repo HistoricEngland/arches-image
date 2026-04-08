@@ -7,7 +7,7 @@ class BaseImageAIBackend(abc.ABC):
     Subclass this to add support for a new AI provider.
     """
 
-    def __init__(self, endpoint: str, key: str):
+    def __init__(self, endpoint: str, key: str, **kwargs):
         self.endpoint = endpoint
         self.key = key
 
