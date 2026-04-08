@@ -1,5 +1,9 @@
 # arches-image
 
+> **THIS ARCHES APP IS CURRENTLY UNDER DEVELOPMENT AS A PROOF OF CONCEPT.**
+> arches-image has not undergone full regression testing for use in production environments.  If you choose to use this app, you do so at your own risk
+> Please note, this code repository may be changed or removed in future without warning.
+
 An Arches application which contains extensions relating to the use of AI services for analysing images uploaded to an Arches instance.  Designed for easy integration with Arches projects.
 
 ## Requirements
