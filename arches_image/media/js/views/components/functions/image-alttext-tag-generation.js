@@ -16,6 +16,7 @@ function($, arches, ko, koMapping, _,  ListView, FunctionViewModel, ImageAltText
             this.image_nodes = ko.observableArray([]);
 
             this.image_node = params.config.image_node;
+            this.ai_service_provider = params.config.ai_service_provider;
             this.ai_service_endpoint = params.config.ai_service_endpoint;
             this.ai_service_key = params.config.ai_service_key;
             this.ai_api_version = params.config.ai_api_version;
@@ -23,10 +24,15 @@ function($, arches, ko, koMapping, _,  ListView, FunctionViewModel, ImageAltText
             this.triggering_nodegroups = params.config.triggering_nodegroups;
 
             this.isAzureFoundry = ko.computed(function() {
+                var provider = (ko.unwrap(self.ai_service_provider) || '').toLowerCase();
                 var endpoint = (ko.unwrap(self.ai_service_endpoint) || '').toLowerCase();
-                return endpoint.indexOf('.services.ai.azure.com') !== -1 ||
-                       endpoint.indexOf('.openai.azure.com') !== -1 ||
-                       (endpoint.indexOf('azure.com') !== -1 && endpoint.indexOf('/openai') !== -1);
+
+                // Extend these checks when additional AI provider-specific fields are introduced.
+                if (provider.indexOf('azure') !== -1 && provider.indexOf('foundry') !== -1) {
+                    return true;
+                }
+
+                return endpoint.indexOf('azure') !== -1 && endpoint.indexOf('foundry') !== -1;
             });
 
             this.topConcept = params.config.concept_collection;
