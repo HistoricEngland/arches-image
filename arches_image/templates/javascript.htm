@@ -1,0 +1,18 @@
+{% extends "javascript.htm" %}
+
+{% load static %}
+{% load l10n %}
+{% load i18n %}
+
+{% block arches_translations %}
+{{ block.super }}
+<div
+    class='arches-translations'
+    image-node='{% trans "Image Node" as imageNode %} "{{ imageNode|escape.js}}"'
+    concept-collections='{% trans "Concept Collections" as conceptCollections %} "{{ conceptCollections|escape.js}}"'
+    ai-service-url='{% trans "AI Service URL" as aiServiceUrl %} "{{ aiServiceUrl|escape.js}}"'
+    ai-service-key='{% trans "AI Service Key" as aiServiceKey %} "{{ aiServiceKey|escape.js}}"'
+    azure-deployment='{% trans "Azure Deployment" as azureDeployment %} "{{ azureDeployment|escape.js}}"'
+    azure-api-version='{% trans "Azure API Version" as azureApiVersion %} "{{ azureApiVersion|escape.js}}"'
+></div>
+{% endblock arches_translations %}

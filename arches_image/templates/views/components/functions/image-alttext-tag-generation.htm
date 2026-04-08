@@ -5,7 +5,7 @@
   <div class="row widget-container">
     <div class="form-group">
       <div class="col-xs-12">
-        <label class="col-xs-12 control-label widget-input-label" for="imagenode" aria-label="Image Node"> {% trans "Image Node" %}</label>
+        <label class="col-xs-12 control-label widget-input-label" for="imagenode" aria-label="Image Node"> <span data-bind="text: $root.translations.imageNode"></span></label>
         <select data-placeholder="{% trans 'Choose a card.' %}"
           data-bind="chosen: {width: '100%', disable_search_threshold: 15}, value: image_node, options: image_nodes, optionsText: 'name', optionsValue: 'nodeid', valueAllowUnset: true"
           id="imagenode"></select>
@@ -14,7 +14,7 @@
 
     <div class="form-group">
       <div class="col-xs-12">
-        <label class="col-xs-12 control-label widget-input-label" for="conceptcollection" aria-label="Concept Collections"> {% trans "Concept Collections" %}</label>
+        <label class="col-xs-12 control-label widget-input-label" for="conceptcollection" aria-label="Concept Collections"> <span data-bind="text: $root.translations.conceptCollections"></span></label>
         <select data-placeholder="{% trans 'Choose one or more concept collections.' %}"
           data-bind="chosen: {width: '100%', disable_search_threshold: 15}, selectedOptions: topConcept, options: conceptCollections, optionsText: 'label', optionsValue: 'id'"
           multiple
@@ -24,7 +24,7 @@
 
     <div class="form-group">
         <div class="relative">
-            <label class="col-xs-12 control-label widget-input-label" aria-label="AI Service URL"> {% trans "AI Service URL" %}</label>
+            <label class="col-xs-12 control-label widget-input-label" aria-label="AI Service URL"> <span data-bind="text: $root.translations.aiServiceUrl"></span></label>
         </div>
 
         <div class="col-xs-12">
@@ -35,7 +35,7 @@
 
     <div class="form-group">
         <div class="relative">
-            <label class="col-xs-12 control-label widget-input-label" aria-label="AI Service Key"> {% trans "AI Service Key" %}</label>
+            <label class="col-xs-12 control-label widget-input-label" aria-label="AI Service Key"> <span data-bind="text: $root.translations.aiServiceKey"></span></label>
         </div>
 
         <div class="col-xs-12">
@@ -47,7 +47,7 @@
     <!-- ko if: isAzureFoundry -->
     <div class="form-group">
         <div class="relative">
-            <label class="col-xs-12 control-label widget-input-label" aria-label="Azure Deployment"> {% trans "Azure Deployment" %}</label>
+            <label class="col-xs-12 control-label widget-input-label" aria-label="Azure Deployment"> <span data-bind="text: $root.translations.azureDeployment"></span></label>
         </div>
         <div class="col-xs-12">
             <input type="text" data-bind="textInput: ai_deployment" class="form-control input-lg"
@@ -57,7 +57,7 @@
 
     <div class="form-group">
         <div class="relative">
-            <label class="col-xs-12 control-label widget-input-label" aria-label="Azure API Version"> {% trans "Azure API Version" %}</label>
+            <label class="col-xs-12 control-label widget-input-label" aria-label="Azure API Version"> <span data-bind="text: $root.translations.azureApiVersion"></span></label>
         </div>
         <div class="col-xs-12">
             <input type="text" data-bind="textInput: ai_api_version" class="form-control input-lg"
