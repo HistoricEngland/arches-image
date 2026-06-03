@@ -1,0 +1,21 @@
+
+services:
+    archesimage:
+      container_name: archesimage
+      image: he/arches_image:dev_build
+      build:
+        args:
+          - "PROJ_NAME=arches_image"
+          - "DOCKER_PATH=./arches_image/.ac_arches_image/docker"
+        context: ../..
+        dockerfile: ./arches_image/.ac_arches_image/Dockerfile
+      command: create_project
+      volumes:
+        - ../..:/web_root
+      env_file:
+        - ./docker/env_file.env
+      ports:
+        - 8002:8000
+        - 5678:5678
+      stdin_open: true
+      tty: true

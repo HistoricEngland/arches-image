@@ -1,20 +1,30 @@
 {% load template_tags %}
 {% load i18n %}
 
-<div style="height:0px">
+<div>
   <div class="row widget-container">
     <div class="form-group">
       <div class="col-xs-12">
-        <label class="col-xs-12 control-label widget-input-label" for="imagenode" aria-label="Image Node"> {% trans "Image Node" %}</label>
-        <select data-placeholder="{% trans "Choose a card." %}"
+        <label class="col-xs-12 control-label widget-input-label" for="imagenode" aria-label="Image Node"> <span data-bind="text: $root.translations.imageNode"></span></label>
+        <select data-placeholder="{% trans 'Choose a card.' %}"
           data-bind="chosen: {width: '100%', disable_search_threshold: 15}, value: image_node, options: image_nodes, optionsText: 'name', optionsValue: 'nodeid', valueAllowUnset: true"
           id="imagenode"></select>
       </div>
     </div>
 
     <div class="form-group">
+      <div class="col-xs-12">
+        <label class="col-xs-12 control-label widget-input-label" for="conceptcollection" aria-label="Concept Collections"> <span data-bind="text: $root.translations.conceptCollections"></span></label>
+        <select data-placeholder="{% trans 'Choose one or more concept collections.' %}"
+          data-bind="chosen: {width: '100%', disable_search_threshold: 15}, selectedOptions: topConcept, options: conceptCollections, optionsText: 'label', optionsValue: 'id'"
+          multiple
+          id="conceptcollection"></select>
+      </div>
+    </div>
+
+    <div class="form-group">
         <div class="relative">
-            <label class="col-xs-12 control-label widget-input-label" aria-label="AI Service URL"> {% trans "AI Service URL" %}</label>
+            <label class="col-xs-12 control-label widget-input-label" aria-label="AI Service URL"> <span data-bind="text: $root.translations.aiServiceUrl"></span></label>
         </div>
 
         <div class="col-xs-12">
@@ -23,26 +33,38 @@
         </div>
     </div>
 
-
     <div class="form-group">
         <div class="relative">
-            <label class="col-xs-12 control-label widget-input-label" aria-label="AI Service Secret Key"> {% trans "AI Service Secret Key" %}</label>
+            <label class="col-xs-12 control-label widget-input-label" aria-label="AI Service Key"> <span data-bind="text: $root.translations.aiServiceKey"></span></label>
         </div>
 
         <div class="col-xs-12">
-            <input type="text" data-bind="textInput: ai_service_key" class="form-control input-lg"
-                style="margin-bottom: 5px" aria-label="Enter AI Service Secret Key">
+            <input type="password" data-bind="textInput: ai_service_key" class="form-control input-lg"
+                style="margin-bottom: 5px" aria-label="Enter AI Service Key">
+        </div>
+    </div>
+
+    <!-- ko if: isAzureFoundry -->
+    <div class="form-group">
+        <div class="relative">
+            <label class="col-xs-12 control-label widget-input-label" aria-label="Azure Deployment"> <span data-bind="text: $root.translations.azureDeployment"></span></label>
+        </div>
+        <div class="col-xs-12">
+            <input type="text" data-bind="textInput: ai_deployment" class="form-control input-lg"
+                style="margin-bottom: 5px" aria-label="Enter Azure Deployment name" placeholder="e.g. gpt-4.1">
         </div>
     </div>
 
     <div class="form-group">
-      <div class="col-xs-12">
-        <label class="col-xs-12 control-label widget-input-label" for="conceptcollection" aria-label="Concept Collection"> {% trans "Concept Collection" %}</label>
-        <select data-placeholder="{% trans "Choose a concept collection." %}"
-          data-bind="chosen: {width: '100%', disable_search_threshold: 15}, value: topConcept, options: conceptCollections, optionsText: 'label', optionsValue: 'id', valueAllowUnset: true"
-          id="conceptcollection"></select>
-      </div>
+        <div class="relative">
+            <label class="col-xs-12 control-label widget-input-label" aria-label="Azure API Version"> <span data-bind="text: $root.translations.azureApiVersion"></span></label>
+        </div>
+        <div class="col-xs-12">
+            <input type="text" data-bind="textInput: ai_api_version" class="form-control input-lg"
+                style="margin-bottom: 5px" aria-label="Enter Azure API version" placeholder="e.g. 2024-12-01-preview">
+        </div>
     </div>
+    <!-- /ko -->
 
   </div>
 </div>

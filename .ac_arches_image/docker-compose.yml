@@ -1,0 +1,90 @@
+
+services:
+    archesimage:
+      container_name: archesimage
+      image: he/arches_image:dev_build
+      build:
+        args:
+          - "PROJ_NAME=arches_image"
+          - "DOCKER_PATH=./arches_image/.ac_arches_image/docker"
+        context: ../..
+        dockerfile: ./arches_image/.ac_arches_image/Dockerfile
+      command: run_arches
+      volumes:
+        - ../../arches:/web_root/arches
+        - ../../arches_image:/web_root/arches_image
+        - ./docker:/web_root/docker
+        - ../../arches_image-package:/web_root/arches_image_package
+        - ../../arches_image-data:/web_root/arches_image_data
+      env_file:
+        - ./docker/env_file.env
+      ports:
+        - 8002:8000
+        - 5678:5678
+      stdin_open: true
+      tty: true
+    
+    ## - possible 
+    #archesimage-bash:
+    #  profiles:
+    #    - livereload
+    #  container_name: archesimage-bash
+    #  image: he/arches_image:dev_build
+    #  command: ["bash"]
+    #  volumes:
+    #    - ../../arches:/web_root/arches
+    #    - ../../arches_image:/web_root/arches_image
+    #    - ./docker:/web_root/docker
+    #    - ../../arches_image-package:/web_root/arches_image_package
+    #    - ../../arches_image-data:/web_root/arches_image_data
+    #  env_file:
+    #    - ./docker/env_file.env
+    #  ports:
+    #    - 35729:35729      
+    #  depends_on:
+    #      - archesimage
+    #  stdin_open: true
+    #  tty: true
+
+    archesimage-livereload:
+      profiles:
+        - livereload
+      container_name: archesimage-livereload
+      image: he/arches_image:dev_build
+      command: run_livereload
+      volumes:
+        - ../../arches:/web_root/arches
+        - ../../arches_image:/web_root/arches_image
+      env_file:
+        - ./docker/env_file.env
+      ports:
+        - 35729:35729      
+      depends_on:
+          - archesimage
+      stdin_open: true
+      tty: true
+    
+    archesimage-webpack:
+      container_name: archesimage-webpack
+      image: he/arches_image:dev_build
+      command: run_webpack
+      volumes:
+        - ../../arches:/web_root/arches
+        - ../../arches_image:/web_root/arches_image
+      env_file:
+        - ./docker/env_file.env
+      ports:
+        - 8028:8021
+      depends_on:
+          - archesimage
+      stdin_open: true
+      tty: true
+
+networks:
+  default:
+    external: true
+    name: archesimage-network
+
+volumes:
+    arches-log:
+    arches-static:

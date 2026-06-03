@@ -1,0 +1,13 @@
+{
+    "name": "file-extended",
+    "component": "views/components/widgets/file-extended",
+    "defaultconfig": {
+        "maxFiles": 1,
+        "imagesOnly": false,
+        "activateMax": false,
+        "maxFileSize": null
+      },
+    "helptext": null,
+    "datatype": "extended-file-list",
+    "widgetid":"f80cc592-a20e-468d-badf-c5e6bf0b7bd5"
+}

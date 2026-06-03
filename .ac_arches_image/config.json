@@ -1,0 +1,7 @@
+{
+    "project_name": "arches_image",
+    "project_name_url_safe": "archesimage",
+    "arches_version": "7.6",
+    "arches_repo_organization": "archesproject",
+    "arches_repo_branch": "stable/7.6.22"
+}
