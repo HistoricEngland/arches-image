@@ -9,7 +9,7 @@ An Arches application which contains extensions relating to the use of AI servic
 ## Requirements
 
 - Python 3.10+ (Check the Arches python requirements and match your Python version)
-- Arches >=7.6.0, <7.7.0
+- Arches == 7.6.24
 
 ## Contents Overview
 
@@ -88,7 +88,7 @@ arches-image @ git+https://github.com/HistoricEngland/arches-image.git@release/1
 
   ```toml
   dependencies = [
-      "arches>=7.6.0,<7.7.0",
+      "arches==7.6.24",
       "arches-image @ git+https://github.com/HistoricEngland/arches-image.git@release/1.0.0",
   ]
   ```
@@ -98,7 +98,8 @@ arches-image @ git+https://github.com/HistoricEngland/arches-image.git@release/1
 Add the following to the appropriate locations:
 
 ```python
-ETL_MODULE_LOCATIONS.append("arches_image.etl_modules")
+DATATYPE_LOCATIONS.append("arches_image.datatypes")
+FUNCTION_LOCATIONS.append("arches_image.functions")
 ```
 
 Add to `INSTALLED_APPS` and `ARCHES_APPLICATIONS`:
